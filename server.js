@@ -71,6 +71,8 @@ app.get("/api/catalog", asyncRoute(async (_req,res) => {
   `);
   res.json({games:rows});
 }));
+app.get("/api/payment-info", asyncRoute(async (_req,res) => { await dbReady(); const {rows}=await pool.query("SELECT key,value FROM store_settings WHERE key IN ('qris_image_url','whatsapp')"); const s=Object.fromEntries(rows.map(x=>[x.key,x.value])); res.json({qrisImageUrl:s.qris_image_url||"",whatsapp:s.whatsapp||WA_NUMBER}); }));
+app.get("/api/orders/:code", asyncRoute(async (req,res) => { await dbReady(); const {rows}=await pool.query("SELECT code,game_name,product_name,amount,status,created_at FROM orders WHERE code=$1",[req.params.code.toUpperCase()]); if(!rows[0]) return res.status(404).json({error:"Pesanan tidak ditemukan."}); res.json({order:rows[0]}); }));
 app.post("/api/orders", asyncRoute(async (req,res) => {
   await dbReady();
   const { productId, customerData = {} } = req.body || {};
