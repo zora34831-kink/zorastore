@@ -158,6 +158,6 @@ app.put("/api/admin/settings", requireAdmin, asyncRoute(async (req,res) => {
   res.json({ok:true});
 }));
 app.get("/admin", (_req,res)=>res.sendFile(path.join(root,"public","admin.html")));
-app.get("*", (_req,res)=>res.sendFile(path.join(root,"public","index.html")));
+app.get("/{*splat}", (_req,res)=>res.sendFile(path.join(root,"public","index.html")));
 app.use((err,_req,res,_next)=>{console.error(err);res.status(500).json({error:err.message||"Terjadi kesalahan server."});});
 app.listen(PORT,()=>console.log("ZORASTORE running on port "+PORT));
